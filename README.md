@@ -11,14 +11,7 @@ We used Transfer Entropy, a nonlinear, model-free technique from information the
 
 It turns out the answer is yes --- consistently, measurably, and especially when it matters most.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
