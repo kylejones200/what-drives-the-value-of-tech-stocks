@@ -7,8 +7,9 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-import signalplot
 import yaml
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +34,7 @@ def ensure_output_dir(config: dict, key: str = "figures_dir") -> Path:
 
 
 def save_plot(path: str | Path, *, close: bool = True) -> None:
-    signalplot.save(str(path))
+    plt.savefig(str(path))
     if close:
         plt.close()
 
@@ -58,9 +59,9 @@ def create_forecast_plot(
 ) -> None:
     fig, ax = plt.subplots(figsize=(12, 4))
     ax.plot(actual, label="Actual", color="#2b2b2b")
-    ax.plot(forecast, label="Forecast", color=signalplot.ACCENT, linestyle="--")
+    ax.plot(forecast, label="Forecast", color="#d62728", linestyle="--")
     ax.set_title(title)
     ax.legend(frameon=False)
-    signalplot.tidy_axes(ax)
+    ax.spines[["top", "right"]].set_visible(False)
     if output_path:
         save_plot(output_path)
