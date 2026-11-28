@@ -1,12 +1,14 @@
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pyinform.transferentropy as te
-import signalplot
 import yfinance as yf
 from tqdm import tqdm
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 # Define tickers and time range
 
@@ -52,8 +54,6 @@ te_df = pd.DataFrame(
 )
 te_df = te_df.rolling(window=10, min_periods=1).mean()
 # Minimalist Plot
-
-signalplot.apply(font_family="serif")
 
 
 def adjust_spines(ax):
